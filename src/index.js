@@ -1,5 +1,5 @@
 import 'dotenv/config';
-import { getSite, createPost } from './discourse.js';
+import { getSite, createPost, replyToTopic } from './discourse.js';
 
 const baseUrl = process.env.DISCOURSE_BASE_URL || 'https://forum.vibecoding-germany.de';
 const apiKey = process.env.DISCOURSE_API_KEY;
@@ -33,7 +33,19 @@ if (mode === 'site') {
 
   const out = await createPost({ baseUrl, apiKey, apiUsername, title, raw, category: categoryId });
   console.log(JSON.stringify(out, null, 2));
+} else if (mode === 'reply') {
+  const topicId = Number(process.env.DISCOURSE_TOPIC_ID || 0);
+  const raw = process.env.REPLY_RAW;
+  const replyToPostNumber = process.env.REPLY_TO_POST_NUMBER ? Number(process.env.REPLY_TO_POST_NUMBER) : undefined;
+
+  if (!topicId || !raw) {
+    console.error('Set DISCOURSE_TOPIC_ID and REPLY_RAW (and optionally REPLY_TO_POST_NUMBER).');
+    process.exit(1);
+  }
+
+  const out = await replyToTopic({ baseUrl, apiKey, apiUsername, topicId, raw, replyToPostNumber });
+  console.log(JSON.stringify(out, null, 2));
 } else {
-  console.error('Unknown mode. Use: site | intro');
+  console.error('Unknown mode. Use: site | intro | reply');
   process.exit(1);
 }

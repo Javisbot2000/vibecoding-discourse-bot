@@ -48,3 +48,16 @@ export async function createPost({ baseUrl, apiKey, apiUsername, title, raw, cat
     body: { title, raw, category },
   });
 }
+
+export async function replyToTopic({ baseUrl, apiKey, apiUsername, topicId, raw, replyToPostNumber }) {
+  const body = { topic_id: Number(topicId), raw };
+  if (replyToPostNumber) body.reply_to_post_number = Number(replyToPostNumber);
+  return discourseRequest({
+    baseUrl,
+    path: '/posts.json',
+    method: 'POST',
+    apiKey,
+    apiUsername,
+    body,
+  });
+}
