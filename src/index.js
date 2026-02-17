@@ -1,7 +1,7 @@
 import 'dotenv/config';
 import { getSite, createPost } from './discourse.js';
 
-const baseUrl = process.env.DISCOURSE_BASE_URL || 'http://forum.vibecoding-germany.de';
+const baseUrl = process.env.DISCOURSE_BASE_URL || 'https://forum.vibecoding-germany.de';
 const apiKey = process.env.DISCOURSE_API_KEY;
 const apiUsername = process.env.DISCOURSE_API_USERNAME;
 
